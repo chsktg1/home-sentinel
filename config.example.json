@@ -1,0 +1,31 @@
+{
+  "dataDir": "./data",
+  "capture": {
+    "ffmpegPath": "ffmpeg",
+    "width": 640,
+    "height": 360,
+    "fps": 2
+  },
+  "webcam": {
+    "device": "/dev/video0",
+    "warmupFrames": 6,
+    "stallTimeoutSeconds": 20
+  },
+  "motion": {
+    "pixelThreshold": 25,
+    "minChangedRatio": 0.01,
+    "cooldownSeconds": 10,
+    "blockSize": 4
+  },
+  "retention": {
+    "maxDays": 14,
+    "maxGB": 50,
+    "enforceWhileWatching": false
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8477,
+    "allowNonLoopback": false,
+    "allowedHosts": []
+  }
+}

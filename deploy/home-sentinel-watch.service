@@ -1,0 +1,23 @@
+[Unit]
+Description=home-sentinel webcam watcher
+RequiresMountsFor=/mnt/sentinel
+StartLimitIntervalSec=0
+
+[Service]
+User=sentinel
+SupplementaryGroups=video
+WorkingDirectory=/opt/home-sentinel
+ExecStart=/usr/bin/node dist/src/cli.js watch
+Restart=always
+RestartSec=15
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/mnt/sentinel/data
+# The watcher never needs the network.
+IPAddressDeny=any
+
+[Install]
+WantedBy=multi-user.target

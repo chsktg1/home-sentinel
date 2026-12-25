@@ -1,0 +1,20 @@
+[Unit]
+Description=home-sentinel local dashboard
+RequiresMountsFor=/mnt/sentinel
+
+[Service]
+User=sentinel
+WorkingDirectory=/opt/home-sentinel
+ExecStart=/usr/bin/node dist/src/cli.js serve
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/mnt/sentinel/data
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target
